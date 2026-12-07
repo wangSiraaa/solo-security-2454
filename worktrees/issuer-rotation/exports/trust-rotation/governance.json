@@ -1,0 +1,301 @@
+{
+  "exportedAt": "2026-12-12T12:00:00+08:00",
+  "post": "trust-governance",
+  "policyText": {
+    "historicalRule": "凡在签发机构合法窗口内出具且签名有效的凭单，即使机构已退休，仍永久可核验为“当年确有批准”的历史事实；交接范围的收窄不改变历史结论。",
+    "retirementRule": "旧机构 2026-12-01T00:00:00+08:00 起停止签发；该时刻之后出具的旧机构票据一律不合法。",
+    "currentPlayRule": "当场播放只接受当前有效机构凭单，或符合交接记录全部准用界限的旧机构暂保范围。",
+    "chosenPath": "A_SCOPED_RETENTION：按范围暂保旧验证关系。",
+    "rejectedAlternative": "B_CONTINUOUS_CONFIRMATION：仅由新机构发布连续确认把原承诺带入新验证关系；本样例不实施，仅在交接记录留档。"
+  },
+  "issuers": [
+    {
+      "issuerId": "ISS-ALPHA",
+      "displayName": "旧签发机构（甲签发根）",
+      "windowStart": "2025-01-01T00:00:00+08:00",
+      "windowEnd": "2026-12-01T00:00:00+08:00",
+      "status": "RETIRED",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZMd/Q29S9NESRiFDHwwPtUVUP6/imngW8mZIT9gN6hk=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "issuerId": "ISS-BETA",
+      "displayName": "新签发机构（乙签发根）",
+      "windowStart": "2026-12-01T00:00:00+08:00",
+      "windowEnd": "2027-12-31T23:59:59+08:00",
+      "status": "ACTIVE",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA+3V6vzJagTg4HhQZh4nq1FNVCzqKm1IOiK57Y42TQXM=\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "handoffRecords": [
+    {
+      "handoffId": "HND-2026-12-01",
+      "version": 1,
+      "oldIssuerId": "ISS-ALPHA",
+      "newIssuerId": "ISS-BETA",
+      "effectiveAt": "2026-12-01T00:00:00+08:00",
+      "oldIssuerRetiredAt": "2026-12-01T00:00:00+08:00",
+      "legacyHistoricalVerification": "REMAINS_VALID_FOREVER",
+      "legacyPlaybackScope": {
+        "mode": "SCOPED_RETENTION",
+        "eligibleProgramIds": [
+          "HB"
+        ],
+        "bookingCommitmentDeadline": "2026-12-01T00:00:00+08:00",
+        "editionLocked": true,
+        "lastLegacyScreeningEnd": "2026-12-12T18:00:00+08:00"
+      },
+      "chosenPath": "A_SCOPED_RETENTION",
+      "alternativeConsidered": "B_CONTINUOUS_CONFIRMATION",
+      "policyText": {
+        "historicalRule": "凡在签发机构合法窗口内出具且签名有效的凭单，即使机构已退休，仍永久可核验为“当年确有批准”的历史事实；交接范围的收窄不改变历史结论。",
+        "retirementRule": "旧机构 2026-12-01T00:00:00+08:00 起停止签发；该时刻之后出具的旧机构票据一律不合法。",
+        "currentPlayRule": "当场播放只接受当前有效机构凭单，或符合交接记录全部准用界限的旧机构暂保范围。",
+        "chosenPath": "A_SCOPED_RETENTION：按范围暂保旧验证关系。",
+        "rejectedAlternative": "B_CONTINUOUS_CONFIRMATION：仅由新机构发布连续确认把原承诺带入新验证关系；本样例不实施，仅在交接记录留档。"
+      },
+      "recordHash": "sha256:94e3fd0d248da85e7b6da7670e9ed98fb1c05b4f5761b717e50fe51618ba5fc4",
+      "coSignatures": [
+        {
+          "issuerId": "ISS-ALPHA",
+          "alg": "Ed25519",
+          "value": "ZY5/88A7gpeyDQjfs8dD/LbSMOdC3IABEsq4jJcYHMVTfoDFdWnixkllu/EvRsX5aw5KrlcyIoVIqX2vAcgAAA=="
+        },
+        {
+          "issuerId": "ISS-BETA",
+          "alg": "Ed25519",
+          "value": "sAVEv6tCPgUKI4N0czXfoY4WPdqi0M0OIIKxCHc42LqhLH1vwtMOx3tIXpL4koyA5PvKLSS4zxb90OoWQJ3FAw=="
+        }
+      ],
+      "citation": "HND-2026-12-01@94e3fd0d248d"
+    },
+    {
+      "handoffId": "HND-2026-12-01",
+      "version": 2,
+      "oldIssuerId": "ISS-ALPHA",
+      "newIssuerId": "ISS-BETA",
+      "effectiveAt": "2026-12-01T00:00:00+08:00",
+      "oldIssuerRetiredAt": "2026-12-01T00:00:00+08:00",
+      "legacyHistoricalVerification": "REMAINS_VALID_FOREVER",
+      "legacyPlaybackScope": {
+        "mode": "SCOPED_RETENTION",
+        "eligibleProgramIds": [
+          "HB"
+        ],
+        "bookingCommitmentDeadline": "2026-12-01T00:00:00+08:00",
+        "editionLocked": true,
+        "lastLegacyScreeningEnd": "2026-12-11T23:59:59+08:00"
+      },
+      "chosenPath": "A_SCOPED_RETENTION",
+      "alternativeConsidered": "B_CONTINUOUS_CONFIRMATION",
+      "policyText": {
+        "historicalRule": "凡在签发机构合法窗口内出具且签名有效的凭单，即使机构已退休，仍永久可核验为“当年确有批准”的历史事实；交接范围的收窄不改变历史结论。",
+        "retirementRule": "旧机构 2026-12-01T00:00:00+08:00 起停止签发；该时刻之后出具的旧机构票据一律不合法。",
+        "currentPlayRule": "当场播放只接受当前有效机构凭单，或符合交接记录全部准用界限的旧机构暂保范围。",
+        "chosenPath": "A_SCOPED_RETENTION：按范围暂保旧验证关系。",
+        "rejectedAlternative": "B_CONTINUOUS_CONFIRMATION：仅由新机构发布连续确认把原承诺带入新验证关系；本样例不实施，仅在交接记录留档。"
+      },
+      "recordHash": "sha256:5cb8adbbcef48c865cf855432e90dbf1b4438ec843c644e5c0e23a5883c491ce",
+      "coSignatures": [
+        {
+          "issuerId": "ISS-ALPHA",
+          "alg": "Ed25519",
+          "value": "VLMvQngfAnzZbZHHbRqHJA4XY0Br6wqF/xZcVU6g9iwfW7i4rHBLANFvSL2Cul0oTnW6twn3hM1uN73lIWyDDg=="
+        },
+        {
+          "issuerId": "ISS-BETA",
+          "alg": "Ed25519",
+          "value": "k/cHchIHxeDNYoehgCMGR3Nf50J+ah1chVgFgwB/r7M1zZzHlo652rzkNG6i66WIOTqugeGAxjEssIFakCdnDQ=="
+        }
+      ],
+      "citation": "HND-2026-12-01@5cb8adbbcef4"
+    }
+  ],
+  "currentHandoffCitation": "HND-2026-12-01@5cb8adbbcef4",
+  "permits": [
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "programId": "HB",
+      "edition": "V1",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-11-15T11:00:00+08:00",
+      "committedBookingAt": "2026-11-10T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-PAST",
+        "SCR-HB-EARLY",
+        "SCR-HB-LATE"
+      ],
+      "scopeStatement": "覆盖交接生效前已承诺的《雾港回声》V1 场次；交接后的当场播放另受交接记录准用界限限制。",
+      "issuerId": "ISS-ALPHA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-ALPHA",
+        "value": "4Esy9g9pK9lnOLWR9/kwn8M13GHrbqLdt8bYuIOT07+OHYAb1NmoMaWILR1oKeJI/u3GN41RPjL1NUxKVUMaAQ=="
+      }
+    },
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-BETA-V1-LATE",
+      "programId": "HB",
+      "edition": "V1",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-12-05T10:30:00+08:00",
+      "committedBookingAt": "2026-11-10T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-LATE"
+      ],
+      "scopeStatement": "旧机构时窗结束后的晚场，只能由新机构核准。",
+      "issuerId": "ISS-BETA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-BETA",
+        "value": "jCjuQhJf2Ke3Wb0CmaaX41LeUoG9wf63DxtISJaPzv+5aobE0B/d8nwDZSak2PGImKfZh5KAMMkthIOg1z4jCg=="
+      }
+    },
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-BETA-V2",
+      "programId": "HB",
+      "edition": "V2",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-12-08T09:00:00+08:00",
+      "committedBookingAt": "2026-12-07T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-CORRECTED"
+      ],
+      "scopeStatement": "CR-2026-011 订正后版本的新批准。",
+      "issuerId": "ISS-BETA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-BETA",
+        "value": "U3g9mNq0foaZWaJ+ILkwZ55S5ylUfkLGoxtE3rmTIwmuaD5UyKGpKRDFmbinqJbU+yswC5RWUWOuDUrW+g37Aw=="
+      }
+    },
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-TAMPERED",
+      "programId": "HB",
+      "edition": "V1",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-11-15T11:00:00+08:00",
+      "committedBookingAt": "2026-11-10T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-PAST",
+        "SCR-HB-EARLY",
+        "SCR-HB-LATE",
+        "SCR-HB-LATE"
+      ],
+      "scopeStatement": "覆盖交接生效前已承诺的《雾港回声》V1 场次；交接后的当场播放另受交接记录准用界限限制。",
+      "issuerId": "ISS-ALPHA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-ALPHA",
+        "value": "4Esy9g9pK9lnOLWR9/kwn8M13GHrbqLdt8bYuIOT07+OHYAb1NmoMaWILR1oKeJI/u3GN41RPjL1NUxKVUMaAQ=="
+      }
+    },
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-ALPHA-LATE-FORGED",
+      "programId": "HB",
+      "edition": "V1",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-12-02T08:00:00+08:00",
+      "committedBookingAt": "2026-11-10T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-EARLY"
+      ],
+      "scopeStatement": "退休后违规出具。",
+      "issuerId": "ISS-ALPHA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-ALPHA",
+        "value": "/xnGbDY3zNuCgGM43wEDaRR4YcQvVhna12+RevAjfCbOQjirfxjty5lVoo7aOSwSAJuAMfYpXcWjINgSnIUQAQ=="
+      }
+    }
+  ],
+  "packets": [
+    {
+      "packetId": "PKT-HB-V1-20261212",
+      "clip": {
+        "programId": "HB",
+        "edition": "V1",
+        "contentHash": "sha256:clip-hb-v1"
+      },
+      "attachmentPermitIds": [
+        "PERM-HB-ALPHA-V1",
+        "PERM-HB-BETA-V1-LATE"
+      ],
+      "sentToBoothIds": [
+        "BOOTH-1",
+        "BOOTH-2"
+      ],
+      "dispatchedAt": "2026-12-11T18:00:00+08:00"
+    },
+    {
+      "packetId": "PKT-HB-V2-20261215",
+      "clip": {
+        "programId": "HB",
+        "edition": "V2",
+        "contentHash": "sha256:clip-hb-v2"
+      },
+      "attachmentPermitIds": [
+        "PERM-HB-BETA-V2"
+      ],
+      "sentToBoothIds": [
+        "BOOTH-1",
+        "BOOTH-2"
+      ],
+      "dispatchedAt": "2026-12-09T18:00:00+08:00"
+    }
+  ],
+  "programEditions": [
+    {
+      "programId": "HB",
+      "edition": "V1",
+      "title": "《雾港回声》4K 修复版",
+      "contentHash": "sha256:clip-hb-v1"
+    },
+    {
+      "programId": "HB",
+      "edition": "V2",
+      "title": "《雾港回声》4K 修复版（节目订正 CR-2026-011 后）",
+      "contentHash": "sha256:clip-hb-v2"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "CR-2026-011",
+      "at": "2026-12-06T10:00:00+08:00",
+      "programId": "HB",
+      "fromEdition": "V1",
+      "toEdition": "V2",
+      "consequence": "订正后新增的当前放映不能靠旧机构核准；旧机构凭单按 V1 版次锁定。"
+    }
+  ],
+  "boundary": {
+    "post": "trust-governance",
+    "name": "馆方信任管理岗",
+    "aloneCanExport": [
+      "签发机构公钥与合法签发窗口（生效/退休时刻）",
+      "带散列与双机构会签的交接可信记录及其版本历史",
+      "全部凭单台账（含签名、授权场次与承诺时间）",
+      "节目版次与订正台账、随片附档分发记录",
+      "实际已批准范围与继续验证历史的书面规则"
+    ],
+    "aloneCannotReconstruct": [
+      "放映台本地信任配置（是否接受交接记录由各台自决）",
+      "放映台当场可播/暂停状态与签回决定",
+      "任何机构的私钥（仅留在签发侧，不进入导出）"
+    ]
+  }
+}

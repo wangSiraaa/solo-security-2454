@@ -1,0 +1,17 @@
+{
+  "name": "archive-rights-match-desk",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "本地目录比对、联合排映台与签发根更替离线验凭模拟（一次性会话 + 范围暂保）",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/selftest.js",
+    "test:trust": "node scripts/trust-selftest.js",
+    "test:baseline": "node baseline_checks/cut.mjs && node baseline_checks/window.mjs && node baseline_checks/legacy-window.mjs && node baseline_checks/trust-replay.mjs",
+    "demo": "node scripts/selftest.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>签发根更替与离线验凭台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="kicker">馆方信任管理 · 放映台离线验凭 · 路径 A 按范围暂保旧验证关系</p>
+        <h1>签发根更替：旧票核往事，新票管当场</h1>
+        <p class="subtitle">
+          旧机构退休后，合法窗口内出具的旧凭单仍永久可核验为历史批准；只有落在交接可信记录准用界限内的早期承诺场，
+          才能继续凭旧关系启播。当晚新场与节目订正后的放映只能凭新机构票据。全部判定离线完成并由放映台签回。
+        </p>
+      </div>
+      <div class="top-actions">
+        <a class="button small" href="/">返回排映台</a>
+        <button id="btn-reset" class="danger-ghost">重置演示态</button>
+        <button id="btn-narrow" class="primary">馆方收窄交接范围（凭单不改）</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="brief">
+        <article class="card narrative">
+          <h2>同案两张票与四个场次</h2>
+          <ol class="scenario-list">
+            <li>
+              <strong>旧票 PERM-HB-ALPHA-V1（11/15 旧机构窗口内）</strong>
+              <span>过去场 <code>SCR-HB-PAST</code> 只核历史；早期承诺场 <code>SCR-HB-EARLY</code>（12/12 14:00）在交接暂保界限内可播；晚场超出截止 12/12 18:00，旧票暂停。</span>
+            </li>
+            <li>
+              <strong>新票 PERM-HB-BETA-V1-LATE（12/05 新机构窗口内）</strong>
+              <span>当晚 <code>SCR-HB-LATE</code>（19:30）只能等新机构，凭新票启播。</span>
+            </li>
+            <li>
+              <strong>订正票 PERM-HB-BETA-V2</strong>
+              <span>CR-2026-011 节目订正后的 <code>SCR-HB-CORRECTED</code>（V2）旧票按版次锁定不能核准，只能凭新机构 V2 票。</span>
+            </li>
+            <li>
+              <strong>两类反事实</strong>
+              <span>只收窄交接范围：一号台早期场立即暂停但历史仍 VERIFIED；只改本地信任：二号台不接受交接记录、三号台未装旧根，同样的票结果不同。</span>
+            </li>
+          </ol>
+          <div id="action-result" class="action-result" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <h2>两类凭件各能改变什么</h2>
+          <div class="mini-matrix">
+            <div><b>旧机构凭单</b><span>可永久核验历史事实；仅在交接界限内 PLAY 早期承诺场；不能管晚场、新承诺与订正版。</span></div>
+            <div><b>新机构凭单</b><span>授权窗口内当场播放（晚场/V2）；不改写历史结论，也不重写旧工单首轮。</span></div>
+            <div><b>交接可信记录</b><span>带散列与双机构会签；只改变“旧关系能否当场播放”，不改变历史事实。</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="console card">
+        <nav class="tabs" aria-label="岗位视图">
+          <button class="tab active" data-tab="governance">馆方信任管理岗</button>
+          <button class="tab" data-tab="BOOTH-1">一号放映台</button>
+          <button class="tab" data-tab="BOOTH-2">二号放映台</button>
+          <button class="tab" data-tab="BOOTH-3">三号放映台</button>
+        </nav>
+        <div class="tab-actions">
+          <span id="view-title" class="view-title"></span>
+          <span id="tab-actions"></span>
+        </div>
+        <div id="role-view" class="role-view"></div>
+      </section>
+    </main>
+
+    <script src="/static/trust-app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,814 @@
+{
+  "exportedAt": "2026-12-12T12:00:00+08:00",
+  "post": "trust-kiosk",
+  "boothId": "BOOTH-1",
+  "displayName": "一号放映台（接受交接记录）",
+  "offline": true,
+  "localTrust": {
+    "issuers": [
+      {
+        "issuerId": "ISS-ALPHA",
+        "displayName": "旧签发机构（甲签发根）",
+        "windowStart": "2025-01-01T00:00:00+08:00",
+        "windowEnd": "2026-12-01T00:00:00+08:00",
+        "status": "RETIRED",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZMd/Q29S9NESRiFDHwwPtUVUP6/imngW8mZIT9gN6hk=\n-----END PUBLIC KEY-----\n"
+      },
+      {
+        "issuerId": "ISS-BETA",
+        "displayName": "新签发机构（乙签发根）",
+        "windowStart": "2026-12-01T00:00:00+08:00",
+        "windowEnd": "2027-12-31T23:59:59+08:00",
+        "status": "ACTIVE",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA+3V6vzJagTg4HhQZh4nq1FNVCzqKm1IOiK57Y42TQXM=\n-----END PUBLIC KEY-----\n"
+      }
+    ],
+    "handoffRecords": [
+      {
+        "handoffId": "HND-2026-12-01",
+        "version": 1,
+        "oldIssuerId": "ISS-ALPHA",
+        "newIssuerId": "ISS-BETA",
+        "effectiveAt": "2026-12-01T00:00:00+08:00",
+        "oldIssuerRetiredAt": "2026-12-01T00:00:00+08:00",
+        "legacyHistoricalVerification": "REMAINS_VALID_FOREVER",
+        "legacyPlaybackScope": {
+          "mode": "SCOPED_RETENTION",
+          "eligibleProgramIds": [
+            "HB"
+          ],
+          "bookingCommitmentDeadline": "2026-12-01T00:00:00+08:00",
+          "editionLocked": true,
+          "lastLegacyScreeningEnd": "2026-12-12T18:00:00+08:00"
+        },
+        "chosenPath": "A_SCOPED_RETENTION",
+        "alternativeConsidered": "B_CONTINUOUS_CONFIRMATION",
+        "policyText": {
+          "historicalRule": "凡在签发机构合法窗口内出具且签名有效的凭单，即使机构已退休，仍永久可核验为“当年确有批准”的历史事实；交接范围的收窄不改变历史结论。",
+          "retirementRule": "旧机构 2026-12-01T00:00:00+08:00 起停止签发；该时刻之后出具的旧机构票据一律不合法。",
+          "currentPlayRule": "当场播放只接受当前有效机构凭单，或符合交接记录全部准用界限的旧机构暂保范围。",
+          "chosenPath": "A_SCOPED_RETENTION：按范围暂保旧验证关系。",
+          "rejectedAlternative": "B_CONTINUOUS_CONFIRMATION：仅由新机构发布连续确认把原承诺带入新验证关系；本样例不实施，仅在交接记录留档。"
+        },
+        "recordHash": "sha256:94e3fd0d248da85e7b6da7670e9ed98fb1c05b4f5761b717e50fe51618ba5fc4",
+        "coSignatures": [
+          {
+            "issuerId": "ISS-ALPHA",
+            "alg": "Ed25519",
+            "value": "ZY5/88A7gpeyDQjfs8dD/LbSMOdC3IABEsq4jJcYHMVTfoDFdWnixkllu/EvRsX5aw5KrlcyIoVIqX2vAcgAAA=="
+          },
+          {
+            "issuerId": "ISS-BETA",
+            "alg": "Ed25519",
+            "value": "sAVEv6tCPgUKI4N0czXfoY4WPdqi0M0OIIKxCHc42LqhLH1vwtMOx3tIXpL4koyA5PvKLSS4zxb90OoWQJ3FAw=="
+          }
+        ]
+      },
+      {
+        "handoffId": "HND-2026-12-01",
+        "version": 2,
+        "oldIssuerId": "ISS-ALPHA",
+        "newIssuerId": "ISS-BETA",
+        "effectiveAt": "2026-12-01T00:00:00+08:00",
+        "oldIssuerRetiredAt": "2026-12-01T00:00:00+08:00",
+        "legacyHistoricalVerification": "REMAINS_VALID_FOREVER",
+        "legacyPlaybackScope": {
+          "mode": "SCOPED_RETENTION",
+          "eligibleProgramIds": [
+            "HB"
+          ],
+          "bookingCommitmentDeadline": "2026-12-01T00:00:00+08:00",
+          "editionLocked": true,
+          "lastLegacyScreeningEnd": "2026-12-11T23:59:59+08:00"
+        },
+        "chosenPath": "A_SCOPED_RETENTION",
+        "alternativeConsidered": "B_CONTINUOUS_CONFIRMATION",
+        "policyText": {
+          "historicalRule": "凡在签发机构合法窗口内出具且签名有效的凭单，即使机构已退休，仍永久可核验为“当年确有批准”的历史事实；交接范围的收窄不改变历史结论。",
+          "retirementRule": "旧机构 2026-12-01T00:00:00+08:00 起停止签发；该时刻之后出具的旧机构票据一律不合法。",
+          "currentPlayRule": "当场播放只接受当前有效机构凭单，或符合交接记录全部准用界限的旧机构暂保范围。",
+          "chosenPath": "A_SCOPED_RETENTION：按范围暂保旧验证关系。",
+          "rejectedAlternative": "B_CONTINUOUS_CONFIRMATION：仅由新机构发布连续确认把原承诺带入新验证关系；本样例不实施，仅在交接记录留档。"
+        },
+        "recordHash": "sha256:5cb8adbbcef48c865cf855432e90dbf1b4438ec843c644e5c0e23a5883c491ce",
+        "coSignatures": [
+          {
+            "issuerId": "ISS-ALPHA",
+            "alg": "Ed25519",
+            "value": "VLMvQngfAnzZbZHHbRqHJA4XY0Br6wqF/xZcVU6g9iwfW7i4rHBLANFvSL2Cul0oTnW6twn3hM1uN73lIWyDDg=="
+          },
+          {
+            "issuerId": "ISS-BETA",
+            "alg": "Ed25519",
+            "value": "k/cHchIHxeDNYoehgCMGR3Nf50J+ah1chVgFgwB/r7M1zZzHlo652rzkNG6i66WIOTqugeGAxjEssIFakCdnDQ=="
+          }
+        ]
+      }
+    ],
+    "handoffLocalAnnotations": {
+      "HND-2026-12-01#v1": {
+        "verifiedCoSigners": [
+          "ISS-ALPHA",
+          "ISS-BETA"
+        ],
+        "missingCoSigners": []
+      },
+      "HND-2026-12-01#v2": {
+        "verifiedCoSigners": [
+          "ISS-ALPHA",
+          "ISS-BETA"
+        ],
+        "missingCoSigners": []
+      }
+    },
+    "acceptedHandoffIds": [
+      "HND-2026-12-01"
+    ]
+  },
+  "receivedPackets": [
+    "PKT-HB-V1-20261212",
+    "PKT-HB-V2-20261215"
+  ],
+  "receivedPermits": [
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "programId": "HB",
+      "edition": "V1",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-11-15T11:00:00+08:00",
+      "committedBookingAt": "2026-11-10T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-PAST",
+        "SCR-HB-EARLY",
+        "SCR-HB-LATE"
+      ],
+      "scopeStatement": "覆盖交接生效前已承诺的《雾港回声》V1 场次；交接后的当场播放另受交接记录准用界限限制。",
+      "issuerId": "ISS-ALPHA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-ALPHA",
+        "value": "4Esy9g9pK9lnOLWR9/kwn8M13GHrbqLdt8bYuIOT07+OHYAb1NmoMaWILR1oKeJI/u3GN41RPjL1NUxKVUMaAQ=="
+      }
+    },
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-BETA-V1-LATE",
+      "programId": "HB",
+      "edition": "V1",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-12-05T10:30:00+08:00",
+      "committedBookingAt": "2026-11-10T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-LATE"
+      ],
+      "scopeStatement": "旧机构时窗结束后的晚场，只能由新机构核准。",
+      "issuerId": "ISS-BETA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-BETA",
+        "value": "jCjuQhJf2Ke3Wb0CmaaX41LeUoG9wf63DxtISJaPzv+5aobE0B/d8nwDZSak2PGImKfZh5KAMMkthIOg1z4jCg=="
+      }
+    },
+    {
+      "alg": "Ed25519",
+      "caseId": "WO-CINE-HB-01",
+      "permitId": "PERM-HB-BETA-V2",
+      "programId": "HB",
+      "edition": "V2",
+      "editionLocked": true,
+      "territoryId": "TERR-LZ",
+      "issuedAt": "2026-12-08T09:00:00+08:00",
+      "committedBookingAt": "2026-12-07T09:00:00+08:00",
+      "authorizedScreeningIds": [
+        "SCR-HB-CORRECTED"
+      ],
+      "scopeStatement": "CR-2026-011 订正后版本的新批准。",
+      "issuerId": "ISS-BETA",
+      "signature": {
+        "alg": "Ed25519",
+        "issuerId": "ISS-BETA",
+        "value": "U3g9mNq0foaZWaJ+ILkwZ55S5ylUfkLGoxtE3rmTIwmuaD5UyKGpKRDFmbinqJbU+yswC5RWUWOuDUrW+g37Aw=="
+      }
+    }
+  ],
+  "dayProgram": [
+    {
+      "screeningId": "SCR-HB-PAST",
+      "programId": "HB",
+      "edition": "V1",
+      "hall": "东屿一号厅",
+      "start": "2026-11-20T19:30:00+08:00",
+      "end": "2026-11-20T21:35:00+08:00",
+      "bookedAt": "2026-11-08T09:00:00+08:00",
+      "dayLicenseRef": "DAY-LIC-20261120",
+      "attachedPermitId": "PERM-HB-ALPHA-V1",
+      "state": "ARCHIVED_VERIFIED"
+    },
+    {
+      "screeningId": "SCR-HB-EARLY",
+      "programId": "HB",
+      "edition": "V1",
+      "hall": "东屿一号厅",
+      "start": "2026-12-12T14:00:00+08:00",
+      "end": "2026-12-12T16:00:00+08:00",
+      "bookedAt": "2026-11-10T09:00:00+08:00",
+      "dayLicenseRef": "DAY-LIC-20261212",
+      "attachedPermitId": "PERM-HB-ALPHA-V1",
+      "state": "PAUSED",
+      "lastDecision": {
+        "reasonCode": "FAIL_LEGACY_SCREENING_AFTER_CUTOFF",
+        "at": "2026-12-12T12:00:00+08:00"
+      }
+    },
+    {
+      "screeningId": "SCR-HB-LATE",
+      "programId": "HB",
+      "edition": "V1",
+      "hall": "东屿一号厅",
+      "start": "2026-12-12T19:30:00+08:00",
+      "end": "2026-12-12T21:35:00+08:00",
+      "bookedAt": "2026-11-10T09:00:00+08:00",
+      "dayLicenseRef": "DAY-LIC-20261212",
+      "attachedPermitId": "PERM-HB-BETA-V1-LATE",
+      "state": "PLAYABLE",
+      "lastDecision": {
+        "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+        "at": "2026-12-12T12:00:00+08:00"
+      }
+    },
+    {
+      "screeningId": "SCR-HB-CORRECTED",
+      "programId": "HB",
+      "edition": "V2",
+      "hall": "东屿一号厅",
+      "start": "2026-12-15T19:30:00+08:00",
+      "end": "2026-12-15T21:35:00+08:00",
+      "bookedAt": "2026-12-07T09:00:00+08:00",
+      "dayLicenseRef": "DAY-LIC-20261215",
+      "attachedPermitId": "PERM-HB-BETA-V2",
+      "state": "PLAYABLE",
+      "lastDecision": {
+        "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+        "at": "2026-12-12T12:00:00+08:00"
+      }
+    }
+  ],
+  "workOrders": [
+    {
+      "id": "WO-CINE-HB-01",
+      "caseTitle": "《雾港回声》签发根更替同案验凭",
+      "boothId": "BOOTH-1",
+      "createdAt": "2026-12-12T12:00:00+08:00",
+      "rounds": [
+        {
+          "round": 1,
+          "at": "2026-12-12T12:00:00+08:00",
+          "trigger": "FULL_LOCAL_EVALUATION_OFFLINE",
+          "offline": true,
+          "evaluations": [
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "HISTORICAL_FACT",
+              "permitId": "PERM-HB-ALPHA-V1",
+              "screeningId": "SCR-HB-PAST",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "VERIFIED",
+              "decision": "HISTORICAL_ONLY_NO_PLAY_GRANT",
+              "reasonCode": "OK_HISTORICAL_APPROVAL_VERIFIED",
+              "reasonText": "旧机构合法窗口内出具：过去批准事实核验通过（不授权当场播放）",
+              "permitIssuedAt": "2026-11-15T11:00:00+08:00",
+              "issuerId": "ISS-ALPHA",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "4Ef0MpZkHiSBDbgZRwW08xTul+a+RjhrETTC1NF9R+ZJYPVp9lygNK8/TkZ+kWepeamO5U1h6BysR6YNTw3bBQ=="
+              }
+            },
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "PLAYBACK_AUTHORIZATION",
+              "permitId": "PERM-HB-ALPHA-V1",
+              "screeningId": "SCR-HB-EARLY",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "APPROVED",
+              "decision": "PLAY",
+              "reasonCode": "OK_LEGACY_SCOPE_RETAINED",
+              "reasonText": "旧机构已退休，但交接范围暂保：符合全部准用界限，仍可支持该早期场次",
+              "handoffCitation": "HND-2026-12-01@94e3fd0d248d",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "rQZL783GR9q+sXSCNnLHAhxL1YM+hxNRd1A3SLgMb1p8xkEyVcf1jLULMWthJEzMfXzXrNFe5qnEtIslymowCg=="
+              }
+            },
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "PLAYBACK_AUTHORIZATION",
+              "permitId": "PERM-HB-BETA-V1-LATE",
+              "screeningId": "SCR-HB-LATE",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "APPROVED",
+              "decision": "PLAY",
+              "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+              "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "BrkSnmvez0OO5U9XHwHVfjQ/eu3XgF5m3Wdcb2JezFGP0b8v9Ts5kCwiOLtxItXog0gnBANmRzb8QV9qaDXECg=="
+              }
+            },
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "PLAYBACK_AUTHORIZATION",
+              "permitId": "PERM-HB-BETA-V2",
+              "screeningId": "SCR-HB-CORRECTED",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "APPROVED",
+              "decision": "PLAY",
+              "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+              "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "nG/MI6WTWfsG5Pk4dDVjqt7YiorC1c8IuDC9fuGE27ZlZLC2U4hdJwLmvyO1IoxYtnRHFbItTJ4d94bxrNNuAA=="
+              }
+            }
+          ],
+          "summary": {
+            "playable": [
+              "SCR-HB-CORRECTED",
+              "SCR-HB-EARLY",
+              "SCR-HB-LATE"
+            ],
+            "paused": [],
+            "historicalVerified": [
+              "SCR-HB-PAST"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "at": "2026-12-12T12:00:00+08:00",
+          "trigger": "REPLAY_ORIGINAL_WORK_ORDER",
+          "offline": true,
+          "evaluations": [
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "HISTORICAL_FACT",
+              "permitId": "PERM-HB-ALPHA-V1",
+              "screeningId": "SCR-HB-PAST",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "VERIFIED",
+              "decision": "HISTORICAL_ONLY_NO_PLAY_GRANT",
+              "reasonCode": "OK_HISTORICAL_APPROVAL_VERIFIED",
+              "reasonText": "旧机构合法窗口内出具：过去批准事实核验通过（不授权当场播放）",
+              "permitIssuedAt": "2026-11-15T11:00:00+08:00",
+              "issuerId": "ISS-ALPHA",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "4Ef0MpZkHiSBDbgZRwW08xTul+a+RjhrETTC1NF9R+ZJYPVp9lygNK8/TkZ+kWepeamO5U1h6BysR6YNTw3bBQ=="
+              }
+            },
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "PLAYBACK_AUTHORIZATION",
+              "permitId": "PERM-HB-ALPHA-V1",
+              "screeningId": "SCR-HB-EARLY",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "REJECTED",
+              "decision": "PAUSE",
+              "reasonCode": "FAIL_LEGACY_SCREENING_AFTER_CUTOFF",
+              "reasonText": "场次超出交接记录允许的旧验证关系最后时限",
+              "cutoff": "2026-12-11T23:59:59+08:00",
+              "screeningEnd": "2026-12-12T16:00:00+08:00",
+              "handoffCitation": "HND-2026-12-01@5cb8adbbcef4",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "6nHIZ+0czNaHG8rpXZKCSweAASlO92y2A842kgqy0Y/k2eqO4w4t315MX2QAu4jlsYec/FwNW1KTFWChZnSYDg=="
+              }
+            },
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "PLAYBACK_AUTHORIZATION",
+              "permitId": "PERM-HB-BETA-V1-LATE",
+              "screeningId": "SCR-HB-LATE",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "APPROVED",
+              "decision": "PLAY",
+              "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+              "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "BrkSnmvez0OO5U9XHwHVfjQ/eu3XgF5m3Wdcb2JezFGP0b8v9Ts5kCwiOLtxItXog0gnBANmRzb8QV9qaDXECg=="
+              }
+            },
+            {
+              "boothId": "BOOTH-1",
+              "at": "2026-12-12T12:00:00+08:00",
+              "mode": "PLAYBACK_AUTHORIZATION",
+              "permitId": "PERM-HB-BETA-V2",
+              "screeningId": "SCR-HB-CORRECTED",
+              "offline": true,
+              "localMaterials": [
+                "本地信任配置",
+                "随片附档凭单",
+                "本地场次排期/当天许可"
+              ],
+              "verdict": "APPROVED",
+              "decision": "PLAY",
+              "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+              "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+              "boothSignature": {
+                "alg": "Ed25519",
+                "boothId": "BOOTH-1",
+                "value": "nG/MI6WTWfsG5Pk4dDVjqt7YiorC1c8IuDC9fuGE27ZlZLC2U4hdJwLmvyO1IoxYtnRHFbItTJ4d94bxrNNuAA=="
+              }
+            }
+          ],
+          "summary": {
+            "playable": [
+              "SCR-HB-LATE",
+              "SCR-HB-CORRECTED"
+            ],
+            "paused": [
+              "SCR-HB-EARLY"
+            ],
+            "historicalVerified": [
+              "SCR-HB-PAST"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "decisionLog": [
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "HISTORICAL_FACT",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-PAST",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "VERIFIED",
+      "decision": "HISTORICAL_ONLY_NO_PLAY_GRANT",
+      "reasonCode": "OK_HISTORICAL_APPROVAL_VERIFIED",
+      "reasonText": "旧机构合法窗口内出具：过去批准事实核验通过（不授权当场播放）",
+      "permitIssuedAt": "2026-11-15T11:00:00+08:00",
+      "issuerId": "ISS-ALPHA",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "4Ef0MpZkHiSBDbgZRwW08xTul+a+RjhrETTC1NF9R+ZJYPVp9lygNK8/TkZ+kWepeamO5U1h6BysR6YNTw3bBQ=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-EARLY",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "APPROVED",
+      "decision": "PLAY",
+      "reasonCode": "OK_LEGACY_SCOPE_RETAINED",
+      "reasonText": "旧机构已退休，但交接范围暂保：符合全部准用界限，仍可支持该早期场次",
+      "handoffCitation": "HND-2026-12-01@94e3fd0d248d",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "rQZL783GR9q+sXSCNnLHAhxL1YM+hxNRd1A3SLgMb1p8xkEyVcf1jLULMWthJEzMfXzXrNFe5qnEtIslymowCg=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-BETA-V1-LATE",
+      "screeningId": "SCR-HB-LATE",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "APPROVED",
+      "decision": "PLAY",
+      "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+      "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "BrkSnmvez0OO5U9XHwHVfjQ/eu3XgF5m3Wdcb2JezFGP0b8v9Ts5kCwiOLtxItXog0gnBANmRzb8QV9qaDXECg=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-BETA-V2",
+      "screeningId": "SCR-HB-CORRECTED",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "APPROVED",
+      "decision": "PLAY",
+      "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+      "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "nG/MI6WTWfsG5Pk4dDVjqt7YiorC1c8IuDC9fuGE27ZlZLC2U4hdJwLmvyO1IoxYtnRHFbItTJ4d94bxrNNuAA=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "HISTORICAL_FACT",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-PAST",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "VERIFIED",
+      "decision": "HISTORICAL_ONLY_NO_PLAY_GRANT",
+      "reasonCode": "OK_HISTORICAL_APPROVAL_VERIFIED",
+      "reasonText": "旧机构合法窗口内出具：过去批准事实核验通过（不授权当场播放）",
+      "permitIssuedAt": "2026-11-15T11:00:00+08:00",
+      "issuerId": "ISS-ALPHA",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "4Ef0MpZkHiSBDbgZRwW08xTul+a+RjhrETTC1NF9R+ZJYPVp9lygNK8/TkZ+kWepeamO5U1h6BysR6YNTw3bBQ=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-BETA-V1-LATE",
+      "screeningId": "SCR-HB-LATE",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "APPROVED",
+      "decision": "PLAY",
+      "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+      "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "BrkSnmvez0OO5U9XHwHVfjQ/eu3XgF5m3Wdcb2JezFGP0b8v9Ts5kCwiOLtxItXog0gnBANmRzb8QV9qaDXECg=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-LATE",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "REJECTED",
+      "decision": "PAUSE",
+      "reasonCode": "FAIL_LEGACY_SCREENING_AFTER_CUTOFF",
+      "reasonText": "场次超出交接记录允许的旧验证关系最后时限",
+      "cutoff": "2026-12-12T18:00:00+08:00",
+      "screeningEnd": "2026-12-12T21:35:00+08:00",
+      "handoffCitation": "HND-2026-12-01@94e3fd0d248d",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "dD1LsntZ5W+eH2dfSRHi+a1M/X17b/WR9ISU9XKP/IuSrSo+FAif888wiC3qdrZJcfW/VRGwQRjEvaZ/cORLCg=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-CORRECTED",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "REJECTED",
+      "decision": "PAUSE",
+      "reasonCode": "FAIL_EDITION_NOT_COVERED",
+      "reasonText": "节目订正后版本不同，旧凭单按版次锁定不能核准新放映",
+      "permitEdition": "V1",
+      "screeningEdition": "V2",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "ITdgUaap/2AXfx8wEPofG8N24kSs8lisDtGV409BwSR0mo9jAC3CZr+4qS5/kreIxdKHkcPamKMo6/hZD460Aw=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "HISTORICAL_FACT",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-PAST",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "VERIFIED",
+      "decision": "HISTORICAL_ONLY_NO_PLAY_GRANT",
+      "reasonCode": "OK_HISTORICAL_APPROVAL_VERIFIED",
+      "reasonText": "旧机构合法窗口内出具：过去批准事实核验通过（不授权当场播放）",
+      "permitIssuedAt": "2026-11-15T11:00:00+08:00",
+      "issuerId": "ISS-ALPHA",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "4Ef0MpZkHiSBDbgZRwW08xTul+a+RjhrETTC1NF9R+ZJYPVp9lygNK8/TkZ+kWepeamO5U1h6BysR6YNTw3bBQ=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-EARLY",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "REJECTED",
+      "decision": "PAUSE",
+      "reasonCode": "FAIL_LEGACY_SCREENING_AFTER_CUTOFF",
+      "reasonText": "场次超出交接记录允许的旧验证关系最后时限",
+      "cutoff": "2026-12-11T23:59:59+08:00",
+      "screeningEnd": "2026-12-12T16:00:00+08:00",
+      "handoffCitation": "HND-2026-12-01@5cb8adbbcef4",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "6nHIZ+0czNaHG8rpXZKCSweAASlO92y2A842kgqy0Y/k2eqO4w4t315MX2QAu4jlsYec/FwNW1KTFWChZnSYDg=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-BETA-V1-LATE",
+      "screeningId": "SCR-HB-LATE",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "APPROVED",
+      "decision": "PLAY",
+      "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+      "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "BrkSnmvez0OO5U9XHwHVfjQ/eu3XgF5m3Wdcb2JezFGP0b8v9Ts5kCwiOLtxItXog0gnBANmRzb8QV9qaDXECg=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "PLAYBACK_AUTHORIZATION",
+      "permitId": "PERM-HB-BETA-V2",
+      "screeningId": "SCR-HB-CORRECTED",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "APPROVED",
+      "decision": "PLAY",
+      "reasonCode": "OK_CURRENT_ISSUER_PERMIT",
+      "reasonText": "当前有效签发机构凭单：当场播放授权成立",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "nG/MI6WTWfsG5Pk4dDVjqt7YiorC1c8IuDC9fuGE27ZlZLC2U4hdJwLmvyO1IoxYtnRHFbItTJ4d94bxrNNuAA=="
+      }
+    },
+    {
+      "boothId": "BOOTH-1",
+      "at": "2026-12-12T12:00:00+08:00",
+      "mode": "HISTORICAL_FACT",
+      "permitId": "PERM-HB-ALPHA-V1",
+      "screeningId": "SCR-HB-PAST",
+      "offline": true,
+      "localMaterials": [
+        "本地信任配置",
+        "随片附档凭单",
+        "本地场次排期/当天许可"
+      ],
+      "verdict": "VERIFIED",
+      "decision": "HISTORICAL_ONLY_NO_PLAY_GRANT",
+      "reasonCode": "OK_HISTORICAL_APPROVAL_VERIFIED",
+      "reasonText": "旧机构合法窗口内出具：过去批准事实核验通过（不授权当场播放）",
+      "permitIssuedAt": "2026-11-15T11:00:00+08:00",
+      "issuerId": "ISS-ALPHA",
+      "boothSignature": {
+        "alg": "Ed25519",
+        "boothId": "BOOTH-1",
+        "value": "4Ef0MpZkHiSBDbgZRwW08xTul+a+RjhrETTC1NF9R+ZJYPVp9lygNK8/TkZ+kWepeamO5U1h6BysR6YNTw3bBQ=="
+      }
+    }
+  ],
+  "boundary": {
+    "post": "trust-kiosk",
+    "name": "放映台验凭岗",
+    "aloneCanExport": [
+      "本机信任配置：信任的签发根公钥/窗口、已接受的交接记录",
+      "随片附档收到的凭单与合成片段分发包号",
+      "本地场次排期/当天许可与模拟放映状态（可播/暂停）",
+      "验凭决定日志及本机签回签名、同案工单与全部复办轮次"
+    ],
+    "aloneCannotReconstruct": [
+      "签发机构私钥与馆方未下发的凭单",
+      "另一放映台的本地信任配置与决定",
+      "馆方尚未同步到本机的交接记录新版本"
+    ]
+  }
+}

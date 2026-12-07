@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "chosenPath": "A_SCOPED_RETENTION",
+  "handoffCitationV1": "HND-2026-12-01@94e3fd0d248d",
+  "twoPermitsSameCase": {
+    "legacy": {
+      "permitId": "PERM-HB-ALPHA-V1",
+      "issuedAt": "2026-11-15T11:00:00+08:00",
+      "issuer": "ISS-ALPHA"
+    },
+    "current": {
+      "permitId": "PERM-HB-BETA-V1-LATE",
+      "issuedAt": "2026-12-05T10:30:00+08:00",
+      "issuer": "ISS-BETA"
+    }
+  },
+  "counterfactual1ScopeOnly": {
+    "unchangedPermit": "PERM-HB-ALPHA-V1",
+    "changedHandoff": "HND-2026-12-01 v1 -> v2（截止 12-12 18:00 收窄到 12-11 23:59）",
+    "earlyScreening": {
+      "before": "PLAY",
+      "after": "PAUSE"
+    },
+    "historicalFact": "保持 VERIFIED"
+  },
+  "counterfactual2LocalTrustOnly": {
+    "booth2": {
+      "early": "PAUSE",
+      "reasonCode": "FAIL_LEGACY_HANDOFF_NOT_ACCEPTED_LOCALLY",
+      "history": "VERIFIED"
+    },
+    "booth3": {
+      "early": "REJECTED",
+      "reasonCode": "FAIL_UNKNOWN_TRUST_ANCHOR",
+      "newIssuerLate": "PLAY"
+    }
+  },
+  "workOrderReplay": {
+    "id": "WO-CINE-HB-01",
+    "rounds": 2,
+    "firstRoundPreserved": {
+      "playable": [
+        "SCR-HB-CORRECTED",
+        "SCR-HB-EARLY",
+        "SCR-HB-LATE"
+      ],
+      "paused": [],
+      "historicalVerified": [
+        "SCR-HB-PAST"
+      ]
+    },
+    "secondRound": {
+      "playable": [
+        "SCR-HB-LATE",
+        "SCR-HB-CORRECTED"
+      ],
+      "paused": [
+        "SCR-HB-EARLY"
+      ],
+      "historicalVerified": [
+        "SCR-HB-PAST"
+      ]
+    }
+  },
+  "authorityMatrix": {
+    "legacyPermit": {
+      "permitId": "PERM-HB-ALPHA-V1",
+      "canDo": [
+        "HISTORICAL_FACT 永久核验为当年批准",
+        "在交接暂保界限内 PLAY 早期承诺场"
+      ],
+      "cannotDo": [
+        "授权交接后新承诺",
+        "授权超出截止时限的晚场",
+        "核准节目订正后的新版次放映"
+      ]
+    },
+    "currentPermit": {
+      "permitId": "PERM-HB-BETA-V1-LATE / PERM-HB-BETA-V2",
+      "canDo": [
+        "授权窗口内当前场次播放（含晚场与订正版 V2）",
+        "作为同案新批准进入新验证关系"
+      ],
+      "cannotDo": [
+        "改变旧票的历史事实结论",
+        "追溯重写旧工单首轮决定"
+      ]
+    }
+  },
+  "negativeCases": [
+    "FAIL_SIGNATURE_INVALID（附档篡改）",
+    "FAIL_ISSUED_OUTSIDE_VALID_WINDOW（退休后旧机构出票）",
+    "FAIL_NOT_IN_LOCAL_PROGRAM（无本地当天许可）",
+    "FAIL_EDITION_NOT_COVERED（旧票核 V2 订正版）",
+    "FAIL_HANDOFF_RECORD_TAMPERED（本地交接记录被改，散列复算失败）"
+  ]
+}
